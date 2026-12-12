@@ -49,7 +49,7 @@ const FOE_SHAPES = {
   chest: '<path d="M22 52 h86 v52 H22Z"/><path d="M22 52 Q24 22 65 20 Q106 22 108 52 L94 60 L80 48 L65 62 L50 48 L36 60Z"/><rect x="56" y="66" width="18" height="22" fill="#0a1420"/>',
   abbot: '<path d="M65 6 Q94 16 92 50 L104 108 H26 L38 50 Q36 16 65 6Z"/><path d="M65 6 v-4 M50 84 h30"/><ellipse cx="65" cy="42" rx="15" ry="18" fill="#0a1420"/><circle cx="65" cy="72" r="10" fill="none" stroke="#0a1420" stroke-width="4"/>',
   leviathan: '<path d="M8 78 Q30 34 76 30 Q112 28 120 52 L98 58 Q112 74 96 90 Q60 106 8 78Z"/><path d="M30 44 l-8-20 20 8 M58 34 l-2-22 16 14"/>',
-  keeper: '<path d="M65 4 Q98 14 96 50 L108 108 H22 L34 50 Q32 14 65 4Z"/><ellipse cx="65" cy="40" rx="16" ry="19" fill="#0a1420"/><rect x="52" y="62" width="26" height="34" rx="4" fill="#0a1420"/><circle cx="65" cy="79" r="9" fill="#ffd98a"/>',
+  keeper: '<circle cx="65" cy="58" r="52" fill="rgba(154,123,255,.20)"/><path d="M65 10 Q100 20 98 54 L112 108 H18 L32 54 Q30 20 65 10Z"/><path d="M40 18 L48 2 L58 14 L65 0 L72 14 L82 2 L90 18 Q65 10 40 18Z" fill="#ffd98a"/><ellipse cx="65" cy="42" rx="17" ry="20" fill="#0a1420"/><path d="M38 60 L52 74 L44 88 M92 58 L80 74 L90 90" stroke="#0a1420" stroke-width="3" fill="none"/><rect x="50" y="64" width="30" height="38" rx="5" fill="#0a1420" stroke="#ffd98a" stroke-width="2.5"/><circle cx="65" cy="83" r="17" fill="rgba(255,180,84,.35)"/><circle cx="65" cy="83" r="10" fill="#ffd98a"/>',
 };
 export function foeArt(art, hue, size = 150) {
   return `<svg class="foe-art" width="${size}" height="${size * 0.85}" viewBox="0 0 130 112" aria-hidden="true">

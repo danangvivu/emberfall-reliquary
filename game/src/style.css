@@ -90,7 +90,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .badge.block { color: #bfe0ff; border-color: #5b8fc4; }
 .badge.buff { color: var(--green); } .badge.debuff { color: var(--red); }
 .badge.poison { color: #b6f09a; }
-.enemies { position: absolute; right: 40px; bottom: 252px; display: flex; gap: 26px; align-items: flex-end; }
+.enemies { position: absolute; right: 40px; bottom: 240px; display: flex; gap: 26px; align-items: flex-end; }
 .enemy { width: 196px; text-align: center; position: relative; transition: transform .15s; }
 .enemy .foe-art { filter: drop-shadow(0 16px 20px rgba(0,0,0,.6)); animation: bob 3.8s ease-in-out infinite; }
 .enemy:nth-child(2) .foe-art { animation-delay: -1.3s; }
@@ -122,7 +122,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .turn-banner .s { color: var(--dim); font-size: 13px; font-weight: 700; }
 
 /* hand + piles */
-.hand { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); z-index: 20;
+.hand { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 20;
   display: flex; justify-content: center; align-items: flex-end; }
 .card { width: 156px; height: 222px; margin: 0 -7px; border-radius: 15px; position: relative; flex: none;
   background: linear-gradient(180deg, #22395c, #101e33 58%, #0b1626);
@@ -248,3 +248,11 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   border-bottom: 1px dashed rgba(255,255,255,.14); padding-bottom: 5px; }
 .deck-list span { color: var(--dim); font-weight: 600; }
 </style>
+
+.card.playable { border-color: rgba(255,205,130,.85); box-shadow: 0 0 16px rgba(255,170,70,.38), 0 14px 30px rgba(0,0,0,.55); }
+.enemy::after, .player-side::after { content: ""; position: absolute; left: 50%; bottom: 64px; width: 150px; height: 26px;
+  transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,.55), transparent 70%); z-index: -1; }
+.player-side::after { bottom: 58px; }
+.ember-particle { position: absolute; width: 6px; height: 6px; border-radius: 50%; z-index: 6; pointer-events: none;
+  background: #ffd98a; box-shadow: 0 0 12px 3px rgba(255,170,70,.75); animation: rise 3.4s ease-in-out infinite; }
+@keyframes rise { 0%,100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(-34px); opacity: 1; } }

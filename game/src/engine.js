@@ -168,6 +168,10 @@ export function damageEnemy(run, e, raw, ignoreStr = false) {
   const dealt = dmg - blocked; e.hp -= dealt; e.flash = 1;
   run.stats.damageDealt += dealt;
   ev(run, { kind: 'hit', target: e, dmg: dealt, blocked });
+  if (e.def.boss && !e.phase2 && e.hp > 0 && e.hp <= e.maxHp / 2) {
+    e.phase2 = true; e.str += 2; e.block += 12;
+    ev(run, { kind: 'phase2', target: e });
+  }
   if (e.hp <= 0 && !e.dead) { e.dead = true; e.hp = 0; ev(run, { kind: 'kill', target: e }); }
   return dealt;
 }

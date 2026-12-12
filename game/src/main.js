@@ -123,7 +123,7 @@ function mapScreen() {
     const cls = n.type === 'boss' ? 'boss' : n.id === run.nodeId ? 'current' : n.done ? 'done' : avail.has(n.id) ? 'avail' : '';
     return `<button class="node ${cls}" style="left:${p.x}px; top:${p.y}px" ${avail.has(n.id) ? `data-act="node" data-id="${n.id}"` : 'disabled'}
       title="${meta.label} — floor ${n.row + 1}">${icon(meta.icon, n.type === 'boss' ? 30 : 21)}
-      ${avail.has(n.id) || n.type === 'boss' ? `<span class="nl">${meta.label}</span>` : ''}</button>`;
+      ${n.id === run.nodeId ? '<span class="nl" style="color:var(--amber2)">▲ YOU</span>' : avail.has(n.id) || n.type === 'boss' ? `<span class="nl">${meta.label}</span>` : ''}</button>`;
   }).join('');
   const legend = Object.values(NODE_META).map(m =>
     `<span><span class="dot">${icon(m.icon, 15)}</span>${m.label}</span>`).join('');
@@ -167,7 +167,7 @@ function combatScreen() {
     <div class="enemy ${e.dead ? 'dead' : ''} ${targeting && !e.dead ? 'targetable' : ''} ${ui.shakeEnemy === i ? 'shake' : ''}"
       ${targeting && !e.dead ? `data-act="enemy" data-i="${i}"` : ''}>
       ${e.dead ? '' : intentHtml(run, e)}
-      ${foeArt(e.def.art, e.def.hue, e.def.boss ? 196 : e.def.elite ? 172 : 148)}
+      ${foeArt(e.def.art, e.def.hue, e.def.boss ? 206 : e.def.elite ? 172 : 148)}
       <div><span class="nameplate">${esc(e.def.name)}</span></div>
       <div class="ehp"><div class="hpbar"><div class="hpfill" style="width:${100 * e.hp / e.maxHp}%"></div>
         <div class="hptext">${e.hp} / ${e.maxHp}</div></div></div>
@@ -177,13 +177,14 @@ function combatScreen() {
         e.weak ? { icon: 'wind', text: `${e.weak} Weak`, cls: 'debuff' } : null,
         e.poison ? { icon: 'vial', text: `${e.poison} Poison`, cls: 'poison' } : null,
         e.str ? { icon: 'flame', text: `+${e.str} Strength`, cls: 'buff' } : null,
+        e.def.boss ? { icon: 'crown', text: e.phase2 ? 'PHASE II — enraged' : 'Phase I', cls: e.phase2 ? 'debuff' : 'buff' } : null,
       ])}
     </div>`).join('');
   const hand = c.hand.map((inst, i) => {
     const mid = (c.hand.length - 1) / 2;
     return cardHtml(inst, {
       rot: (i - mid) * 3.2, key: i + 1,
-      cls: `${ui.selected === inst.uid ? 'selected' : ''} ${canPlay(run, inst) ? '' : 'unplayable'}`,
+      cls: `${ui.selected === inst.uid ? 'selected' : ''} ${canPlay(run, inst) ? 'playable' : 'unplayable'}`,
     });
   }).join('');
   const thr = flareThreshold(run);
@@ -209,6 +210,8 @@ function combatScreen() {
         <div class="pips">${Array.from({ length: thr }, (_, i) => `<div class="pip ${i < c.ember ? 'on' : ''}"></div>`).join('')}</div>
         <div class="desc">Attacks kindle Ember. At ${thr}: <b style="color:var(--amber2)">FLARE ${flareDamage(run)} to ALL + 8 Block</b></div>
       </div>
+      ${[[470, 330], [520, 290], [430, 270], [700, 320], [760, 280], [380, 360]].map(([x, y], i) =>
+        `<div class="ember-particle" style="left:${x}px;top:${y}px;animation-delay:${-i * 0.6}s"></div>`).join('')}
       <div class="enemies">${enemies}</div>
       ${targeting ? `<div class="hint">Choose a target for ${esc(cardName(sel))} — Esc to cancel</div>` : ''}
       <div class="energy-orb"><div><div class="n">${c.energy}/${c.maxEnergy}</div><div class="c">ENERGY</div></div></div>
@@ -373,6 +376,7 @@ function processEvents() {
     else if (e.kind === 'hit' && e.blocked > 0) ui.floaters.push({ text: `blocked ${e.blocked}`, cls: 'block', x: enemyX(e.target), y: 300 });
     else if (e.kind === 'playerHit' && e.dmg > 0) { ui.floaters.push({ text: `-${e.dmg}`, cls: 'hurt', x: 150, y: 300 }); sfx.hurt(); }
     else if (e.kind === 'flare') { ui.floaters.push({ text: `FLARE ${e.dmg}!`, cls: 'flare', x: 560, y: 250 }); ui.flash = true; sfx.flare(); logLine(`<b>FLARE!</b> ${e.dmg} to all, +8 Block`); }
+    else if (e.kind === 'phase2') { ui.flash = true; sfx.flare(); logLine('<b>PHASE II</b> — the First Keeper enrages (+2 Strength, +12 Block)'); }
     else if (e.kind === 'kill') logLine(`<b>${esc(e.target.def.name)}</b> dissolves into the flood`);
     else if (e.kind === 'lastMatch') logLine(`<b>The Last Match</b> flares — you survive at 1 HP!`);
     else if (e.kind === 'play') logLine(`Played <b>${esc(cardName(e.card))}</b>`);
@@ -568,8 +572,8 @@ function stageShot(kind, seed) {
     startCombat(run, 'boss');
     setHand(run, ['supernova', 'flareline', 'glassarmor', 'strike', 'kindle']);
     run.combat.ember = 4; run.combat.block = 8;
-    run.combat.enemies[0].hp -= 23; run.combat.enemies[0].vuln = 2;
-    ui.log = ['<b>THE FIRST KEEPER</b> — floor 12', 'Ember 4/5 — one Attack from a <b>FLARE</b>', 'Boss intent: <b>Judgement Beam</b>'];
+    run.combat.enemies[0].hp -= 82; run.combat.enemies[0].vuln = 2; run.combat.enemies[0].phase2 = true; run.combat.enemies[0].str = 2; run.combat.enemies[0].block = 12;
+    ui.log = ['<b>THE FIRST KEEPER</b> — floor 12 · PHASE II', 'Ember 4/5 — one Attack from a <b>FLARE</b>', 'Boss intent: <b>Judgement Beam</b> — block or flare first'];
     ui.screen = 'combat';
   } else { // combat cover: floor 5, two foes, ember charged, block up
     run.floor = 5; run.nodeId = run.map.rows[4][0].id;
@@ -580,7 +584,8 @@ function stageShot(kind, seed) {
     startCombat(run, 'battle');
     setHand(run, ['flareline', 'harpoon', 'lanternoil', 'strike', 'guard']);
     run.combat.ember = 3; run.combat.block = 5;
-    if (run.combat.enemies[0]) { run.combat.enemies[0].hp -= 9; run.combat.enemies[0].vuln = 2; }
+    if (run.combat.enemies[0]) { run.combat.enemies[0].hp -= 9; run.combat.enemies[0].vuln = 2; run.combat.enemies[0].str = 2; }
+    if (run.combat.enemies[1]) { run.combat.enemies[1].weak = 2; run.combat.enemies[1].block = 6; run.combat.enemies[1].poison = 3; }
     ui.log = ['<b>Battle</b> — floor 5', 'Ember 3/5 — Attacks kindle the lantern', 'Intent read: block or burn them first'];
     ui.screen = 'combat';
   }
