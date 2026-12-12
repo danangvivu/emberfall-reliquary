@@ -1,0 +1,6 @@
+[
+  { "name": "1-ember-combat.jpg", "query": "?shot=combat&seed=424242" },
+  { "name": "2-branching-map.jpg", "query": "?shot=map&seed=424242" },
+  { "name": "3-draft-reward.jpg", "query": "?shot=reward&seed=424242" },
+  { "name": "4-first-keeper.jpg", "query": "?shot=boss&seed=424242" }
+]
