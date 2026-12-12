@@ -93,6 +93,22 @@ export const CARDS = [
     text:'Gain 10 Block. Heal 6 HP. Draw 1 card.', fx:{block:10,heal:6,draw:1}, upText:'Gain 13 Block. Heal 9 HP. Draw 1 card.', fxUp:{block:13,heal:9,draw:1} },
   { id:'lastlight', name:'The Last Light', cost:1, type:'Skill', rarity:'Rare', target:'self', icon:'sun',
     text:'Gain 5 Ember. Draw 2 cards. Exhaust.', fx:{ember:5,draw:2,exhaust:1}, upText:'Gain 5 Ember. Draw 3 cards. Exhaust.', fxUp:{ember:5,draw:3,exhaust:1} },
+  { id:'bellhammer', name:'Bell Hammer', cost:2, type:'Attack', rarity:'Uncommon', target:'enemy', icon:'bell',
+    text:'Deal 9 damage. Gain 6 Block. Kindle 1 Ember.', fx:{dmg:9,block:6}, upText:'Deal 12 damage. Gain 8 Block. Kindle 1 Ember.', fxUp:{dmg:12,block:8} },
+  { id:'ashveil', name:'Ash Veil', cost:1, type:'Skill', rarity:'Common', target:'self', icon:'wind',
+    text:'Gain 6 Block. Apply 1 Weak to ALL enemies.', fx:{block:6,weakAll:1}, upText:'Gain 8 Block. Apply 2 Weak to ALL enemies.', fxUp:{block:8,weakAll:2} },
+  { id:'coralblade', name:'Coral Blade', cost:1, type:'Attack', rarity:'Common', target:'enemy', icon:'blade',
+    text:'Deal 5 damage. If it kills, gain 2 Energy. Kindle 1 Ember.', fx:{dmg:5,energy:1}, upText:'Deal 7 damage. Gain 1 Energy. Kindle 1 Ember.', fxUp:{dmg:7,energy:1} },
+  { id:'drownedpsalm', name:'Drowned Psalm', cost:2, type:'Power', rarity:'Rare', target:'self', icon:'note',
+    text:'Gain 1 Strength. Regenerate 2 HP each turn.', fx:{str:1,regen:2}, upText:'Gain 2 Strength. Regenerate 2 HP each turn.', fxUp:{str:2,regen:2} },
+  { id:'glassstorm', name:'Glass Storm', cost:2, type:'Attack', rarity:'Uncommon', target:'all', icon:'shard',
+    text:'Deal 5 damage to ALL enemies twice. Kindle 1 Ember.', fx:{dmg:5,hits:2}, upText:'Deal 6 damage to ALL enemies twice. Kindle 1 Ember.', fxUp:{dmg:6,hits:2} },
+  { id:'keepsake', name:'Keepsake Locket', cost:0, type:'Skill', rarity:'Uncommon', target:'self', icon:'heart',
+    text:'Heal 3 HP. Draw 1 card. Exhaust.', fx:{heal:3,draw:1,exhaust:1}, upText:'Heal 5 HP. Draw 1 card. Exhaust.', fxUp:{heal:5,draw:1,exhaust:1} },
+  { id:'abyssalmaw', name:'Abyssal Maw', cost:3, type:'Attack', rarity:'Rare', target:'enemy', icon:'tooth',
+    text:'Deal 22 damage. Apply 3 Vulnerable. Kindle 1 Ember.', fx:{dmg:22,vuln:3}, upText:'Deal 28 damage. Apply 4 Vulnerable. Kindle 1 Ember.', fxUp:{dmg:28,vuln:4} },
+  { id:'tidewall', name:'Tidewall', cost:2, type:'Skill', rarity:'Uncommon', target:'self', icon:'wave',
+    text:'Gain 9 Block. Gain 3 Ember.', fx:{block:9,ember:3}, upText:'Gain 12 Block. Gain 4 Ember.', fxUp:{block:12,ember:4} },
 ];
 export const CARD_BY_ID = Object.fromEntries(CARDS.map(c => [c.id, c]));
 

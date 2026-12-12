@@ -60,7 +60,7 @@ function topbar() {
     <div class="hpwrap"><div class="hpbar"><div class="hpfill" style="width:${100 * run.hp / run.maxHp}%"></div>
       <div class="hptext">${icon('heart', 11, '#ffd9d2')} ${run.hp} / ${run.maxHp}</div></div></div>
     <div class="stat">${icon('coin', 18)} ${run.gold}</div>
-    <div class="floorlabel">Floor ${Math.max(1, run.floor)} / 12 · ${act.name}</div>
+    <div class="floorlabel">Floor ${Math.max(1, run.floor)} / 15 · ${act.name}</div>
     <div class="relics">${relics}</div>
     <div class="potions">${potions}</div>
     <button class="iconbtn" data-act="deck" title="View deck (D)">${run.deck.length}</button>
@@ -100,7 +100,7 @@ function titleScreen() {
   return `<div class="scene" style="${sceneBg(0)}">${arches()}
     <div class="title-wrap">
       <div class="game-title">EMBERFALL<br>RELIQUARY</div>
-      <div class="game-sub"><b>3 keepers · 36 cards · 18 relics · 12 floors · 1 lantern</b></div>
+      <div class="game-sub"><b>3 keepers · 44 cards · 18 relics · 15 floors · 1 lantern</b></div>
       <div class="howto">A roguelike deckbuilder in a drowned lighthouse. Every <b>Attack kindles 1 Ember</b> —
         at <b>5 Ember</b> your lantern <b>FLARES</b> for ${8} damage to all enemies and +8 Block.
         Read enemy intents, draft a deck, climb the branching map, and face <b>The First Keeper</b>. Death is permanent; the lantern is not.</div>
@@ -111,7 +111,7 @@ function titleScreen() {
 }
 function mapScreen() {
   const run = ui.run; const avail = new Set(reachableNodes(run).map(n => n.id));
-  const pos = (n) => ({ x: 440 + (n.col - 0.5) * 580, y: 592 - n.row * 47 });
+  const pos = (n) => ({ x: 440 + (n.col - 0.5) * 580, y: 600 - n.row * 38 });
   let edges = '';
   for (const row of run.map.rows) for (const n of row) for (const id of n.next) {
     const a = pos(n), b = pos(run.map.byId[id]);
@@ -131,14 +131,14 @@ function mapScreen() {
     <div class="map-wrap">
       <div class="map-board">
         <svg width="880" height="640" style="position:absolute;inset:0">${edges}</svg>
-        <div class="act-band" style="top:30px;left:auto;right:18px">III · LANTERN CROWN</div>
-        <div class="act-band" style="top:262px;left:auto;right:18px">II · BELL FOUNDRY</div>
-        <div class="act-band" style="top:452px;left:auto;right:18px">I · SUNKEN NAVE</div>
+        <div class="act-band" style="top:24px;left:auto;right:18px">III · LANTERN CROWN</div>
+        <div class="act-band" style="top:222px;left:auto;right:18px">II · BELL FOUNDRY</div>
+        <div class="act-band" style="top:422px;left:auto;right:18px">I · SUNKEN NAVE</div>
         ${nodes}
       </div>
       <div class="map-side">
         <h2>Choose your path</h2>
-        <p>${run.floor === 0 ? 'The reliquary floods from below. Pick a first room — every path ends at <b>The First Keeper</b> on floor 12.'
+        <p>${run.floor === 0 ? 'The reliquary floods from below. Pick a first room — every path ends at <b>The First Keeper</b> on floor 15.'
           : `Floor ${run.floor} cleared. The water is rising; the lantern burns on. Deck: <b>${run.deck.length} cards</b>, relics: <b>${run.relics.length}</b>.`}</p>
         <p style="margin-top:10px">Elites and the boss drop <b>relics</b>. Rest shrines heal or upgrade. The Eel Market sells cards and card removal.</p>
         <div class="legend">${legend}</div>
@@ -301,10 +301,10 @@ function endScreen(victory) {
   return panelWrap(`
     <h2>${victory ? 'THE LANTERN HOLDS' : 'THE LIGHT GOES OUT'}</h2>
     <div class="sub">${victory
-      ? `The First Keeper kneels, and hands you the wick. Twelve floors, one flame, still burning. Seed ${run.seed}.`
+      ? `The First Keeper kneels, and hands you the wick. Fifteen floors, one flame, still burning. Seed ${run.seed}.`
       : `Floor ${run.floor} claims another keeper. The reliquary keeps your deck (${run.deck.length} cards) as a bookmark. Seed ${run.seed}.`}</div>
     <div class="stats-grid">
-      <div><div class="v">${run.floor}/12</div><div class="k">FLOOR</div></div>
+      <div><div class="v">${run.floor}/15</div><div class="k">FLOOR</div></div>
       <div><div class="v">${s.battles}</div><div class="k">BATTLES WON</div></div>
       <div><div class="v">${s.flares}</div><div class="k">LANTERN FLARES</div></div>
       <div><div class="v">${s.cardsPlayed}</div><div class="k">CARDS PLAYED</div></div>
@@ -318,7 +318,7 @@ function overlayHtml() {
   if (ui.overlay === 'help') {
     return `<div class="overlay"><div class="panel"><h2>How to play</h2>
       <ul>
-        <li><b>Goal:</b> climb 12 floors of branching rooms and defeat <b>The First Keeper</b>. HP carries between fights; death ends the run.</li>
+        <li><b>Goal:</b> climb 15 floors of branching rooms and defeat <b>The First Keeper</b>. HP carries between fights; death ends the run.</li>
         <li><b>Combat:</b> 3 Energy, draw 5 each turn. Click a card (or press 1–9); Attacks then ask for a target. <b>Enter</b> ends the turn. Block resets each turn.</li>
         <li><b>Ember:</b> Attacks kindle +1 Ember. At ${flareThreshold(ui.run || { relics: [] })} the lantern <b>FLARES</b>: ${ui.run ? flareDamage(ui.run) : 8} damage to ALL enemies + 8 Block.</li>
         <li><b>Intents</b> above enemies show exactly what they will do. Vulnerable = +50% damage taken, Weak = −25% attack damage, Poison ticks each turn.</li>
@@ -557,14 +557,14 @@ function stageShot(kind, seed) {
     run.gold = 164; run.hp = 58;
     ui.screen = 'map';
   } else if (kind === 'reward') {
-    run.floor = 6; run.nodeId = run.map.rows[5][0].id; run.map.rows[5][0].done = true;
+    run.floor = 8; run.nodeId = run.map.rows[7][0].id; run.map.rows[7][0].done = true;
     startCombat(run, 'elite');
     run.combat.enemies.forEach(e => { e.dead = true; e.hp = 0; });
     run.combat.over = true; run.combat.won = true;
     run.reward = combatReward(run);
     ui.screen = 'reward';
   } else if (kind === 'boss') {
-    run.floor = 12; run.nodeId = run.map.rows[11][0].id;
+    run.floor = 15; run.nodeId = run.map.rows[14][0].id;
     run.deck.push({ uid: 9001, id: 'supernova', up: false }, { uid: 9002, id: 'flareline', up: true },
       { uid: 9003, id: 'glassarmor', up: false }, { uid: 9004, id: 'tideclock', up: false });
     gainRelic(run, 'emberheart'); gainRelic(run, 'stormlantern'); gainRelic(run, 'glassfin');
@@ -573,10 +573,10 @@ function stageShot(kind, seed) {
     setHand(run, ['supernova', 'flareline', 'glassarmor', 'strike', 'kindle']);
     run.combat.ember = 4; run.combat.block = 8;
     run.combat.enemies[0].hp -= 82; run.combat.enemies[0].vuln = 2; run.combat.enemies[0].phase2 = true; run.combat.enemies[0].str = 2; run.combat.enemies[0].block = 12;
-    ui.log = ['<b>THE FIRST KEEPER</b> — floor 12 · PHASE II', 'Ember 4/5 — one Attack from a <b>FLARE</b>', 'Boss intent: <b>Judgement Beam</b> — block or flare first'];
+    ui.log = ['<b>THE FIRST KEEPER</b> — floor 15 · PHASE II', 'Ember 4/5 — one Attack from a <b>FLARE</b>', 'Boss intent: <b>Judgement Beam</b> — block or flare first'];
     ui.screen = 'combat';
   } else { // combat cover: floor 5, two foes, ember charged, block up
-    run.floor = 5; run.nodeId = run.map.rows[4][0].id;
+    run.floor = 6; run.nodeId = run.map.rows[5][0].id;
     run.deck.push({ uid: 9101, id: 'flareline', up: false }, { uid: 9102, id: 'harpoon', up: true },
       { uid: 9103, id: 'lanternoil', up: false });
     gainRelic(run, 'tidepearl');
@@ -586,7 +586,7 @@ function stageShot(kind, seed) {
     run.combat.ember = 3; run.combat.block = 5;
     if (run.combat.enemies[0]) { run.combat.enemies[0].hp -= 9; run.combat.enemies[0].vuln = 2; run.combat.enemies[0].str = 2; }
     if (run.combat.enemies[1]) { run.combat.enemies[1].weak = 2; run.combat.enemies[1].block = 6; run.combat.enemies[1].poison = 3; }
-    ui.log = ['<b>Battle</b> — floor 5', 'Ember 3/5 — Attacks kindle the lantern', 'Intent read: block or burn them first'];
+    ui.log = ['<b>Battle</b> — floor 6', 'Ember 3/5 — Attacks kindle the lantern', 'Intent read: block or burn them first'];
     ui.screen = 'combat';
   }
   if (run.combat) run.combat.events = [];

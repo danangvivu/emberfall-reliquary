@@ -55,14 +55,14 @@ export function randomRelic(run) {
 // ---- map: 12 rows, branching, boss on row 12 ----
 export function genMap(rng) {
   const rows = [];
-  for (let r = 0; r < 12; r++) {
-    const count = r === 11 ? 1 : r === 0 ? 3 : rng.range(2, 4);
+  for (let r = 0; r < 15; r++) {
+    const count = r === 14 ? 1 : r === 0 ? 3 : rng.range(2, 4);
     const row = [];
     for (let i = 0; i < count; i++) {
       let type = 'battle';
-      if (r === 11) type = 'boss';
-      else if (r === 10) type = 'rest';
-      else if (r === 5) type = ['rest', 'shop', 'treasure'][i % 3];
+      if (r === 14) type = 'boss';
+      else if (r === 13) type = 'rest';
+      else if (r === 7) type = ['rest', 'shop', 'treasure'][i % 3];
       else if (r >= 2) {
         const roll = rng.next();
         type = roll < 0.52 ? 'battle' : roll < 0.64 ? 'event' : roll < 0.74 ? 'elite'
@@ -72,7 +72,7 @@ export function genMap(rng) {
     }
     rows.push(row);
   }
-  for (let r = 0; r < 11; r++) {
+  for (let r = 0; r < 14; r++) {
     for (const node of rows[r]) {
       const sorted = [...rows[r + 1]].sort((a, b) => Math.abs(a.col - node.col) - Math.abs(b.col - node.col));
       node.next.push(sorted[0].id);
@@ -95,12 +95,12 @@ export function reachableNodes(run) {
 
 // ---- combat ----
 export function startCombat(run, nodeType) {
-  const band = run.floor <= 4 ? 0 : run.floor <= 8 ? 1 : 2;
+  const band = run.floor <= 5 ? 0 : run.floor <= 10 ? 1 : 2;
   let foeIds;
   if (nodeType === 'boss') foeIds = ['keeper'];
   else if (nodeType === 'elite') foeIds = [run.rng.pick(ELITES)];
   else foeIds = [...run.rng.pick(ENCOUNTERS[band])];
-  const scale = 1 + Math.max(0, run.floor - 1) * 0.085;
+  const scale = 1 + Math.max(0, run.floor - 1) * 0.05;
   const enemies = foeIds.map(id => {
     const def = FOE_BY_ID[id];
     const hp = Math.round(run.rng.range(def.hp[0], def.hp[1]) * (def.boss ? 1 : scale));
@@ -337,7 +337,7 @@ export function applyEventChoice(run, fx) {
   if (run.hp <= 0) { run.hp = 0; run.phase = 'dead'; }
   return notes;
 }
-export function actName(floor) { return floor <= 4 ? 0 : floor <= 8 ? 1 : 2; }
+export function actName(floor) { return floor <= 5 ? 0 : floor <= 10 ? 1 : 2; }
 export function intentDamage(run, e) {
   const m = e.intent; if (!m) return 0;
   if (m.k === 'atk') return m.v + e.str + Math.floor(run.floor / 3);
